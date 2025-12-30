@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Психологический Портрет: ℬ𝓊𝓇𝓃𝓉𝒮𝓊ℊ𝒶𝓇 🔥</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+
+    <!-- Chosen Palette: Burnt Sugar & Cream 
+         Background: #FDFBF7 (Warm Cream)
+         Text: #1F1D1B (Dark Char)
+         Primary Accent: #D97706 (Amber/Burnt Orange)
+         Secondary Accent: #78350F (Dark Amber/Brown)
+         Surface: #FFFFFF (White)
+    -->
+
+    <!-- Application Structure Plan: 
+         Designed as a "Digital Dossier" or interactive dashboard to reflect the user's high-speed, data-rich persona.
+         1. Hero Section: Immediate impact with key stats (Total Messages) to capture the scale of activity.
+         2. Personality Matrix (Tabs): Allows users to explore the three main dimensions (Psychotype, Self-Presentation, Communication) without scrolling excessively.
+         3. Dynamic Visualizations: Radar chart for personality traits and Bar chart for activity comparison to provide quantitative context to the qualitative analysis.
+         4. The "Shadow" Section: Darker aesthetic to visually distinguish the behavioral risks.
+         5. Interaction Guide: Actionable advice for the viewer, turning analysis into utility.
+         Rationale: The user is described as fast and pragmatic; the layout mirrors this with quick-to-digest chunks and clear visual hierarchy.
+    -->
+
+    <!-- Visualization & Content Choices:
+         1. Activity Comparison (Bar Chart): Goal -> Contextualize 69k messages. Method -> Chart.js Bar. Interaction -> Hover for exact figures. Justification -> Raw numbers need a baseline (average user) to be impressive.
+         2. Personality Radar (Radar Chart): Goal -> Visualize the multi-faceted personality (Extroversion, Dominance, etc.). Method -> Chart.js Radar. Interaction -> Hover to see score explanations. Justification -> Shows the balance of traits better than text.
+         3. "Fuel Gauge" (Donut Chart): Goal -> Represent Energy/Extroversion level. Method -> Chart.js Doughnut. Justification -> Simple visual metaphor for "high energy".
+         4. Trait Cards: Goal -> Detail specific behaviors (FOMO, Speed). Method -> HTML/CSS Grid with hover lift. Justification -> clean, readable text presentation.
+         5. CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. All icons are Unicode.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            background-color: #FDFBF7;
+            color: #1F1D1B;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .tab-active {
+            border-bottom: 2px solid #D97706;
+            color: #D97706;
+            font-weight: 600;
+        }
+        .tab-inactive {
+            color: #6B7280;
+        }
+        .tab-inactive:hover {
+            color: #D97706;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navigation / Header -->
+    <nav class="bg-white border-b border-orange-100 shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl mr-2">🔥</span>
+                    <span class="brand-font text-xl font-bold tracking-wide text-amber-800">ℬ𝓊𝓇𝓃𝓉𝒮𝓊ℊ𝒶𝓇 Analysis</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="scrollToSection('overview')" class="text-sm font-medium hover:text-amber-600 transition">Обзор</button>
+                    <button onclick="scrollToSection('personality')" class="text-sm font-medium hover:text-amber-600 transition">Личность</button>
+                    <button onclick="scrollToSection('risks')" class="text-sm font-medium hover:text-amber-600 transition">Риски</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        
+        <!-- Hero Section: The Scale -->
+        <section id="overview" class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 brand-font">Феномен «Жженого Сахара»</h1>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Глубокий психологический разбор пользователя на основе 68,922 сообщений. 
+                    Портрет гипертимной личности, живущей в потоке информации.
+                </p>
+            </div>
+
+            <!-- Key Metrics Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-orange-50 text-center card-hover transition duration-300">
+                    <div class="text-amber-600 text-4xl font-bold mb-2">68,922</div>
+                    <div class="text-sm uppercase tracking-wider text-gray-500 font-semibold">Всего сообщений</div>
+                    <div class="mt-2 text-xs text-gray-400">За период Март — Декабрь</div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-orange-50 text-center card-hover transition duration-300">
+                    <div class="text-amber-600 text-4xl font-bold mb-2">~250</div>
+                    <div class="text-sm uppercase tracking-wider text-gray-500 font-semibold">Сообщений в день</div>
+                    <div class="mt-2 text-xs text-gray-400">Включая выходные</div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-orange-50 text-center card-hover transition duration-300">
+                    <div class="text-amber-600 text-4xl font-bold mb-2">9/10</div>
+                    <div class="text-sm uppercase tracking-wider text-gray-500 font-semibold">Уровень Экстраверсии</div>
+                    <div class="mt-2 text-xs text-gray-400">Гипертимный тип</div>
+                </div>
+            </div>
+
+            <!-- Intro Paragraph -->
+            <div class="bg-orange-50 rounded-lg p-6 border-l-4 border-amber-600 mb-12">
+                <h3 class="text-lg font-bold text-amber-800 mb-2">Кто такая ℬ𝓊𝓇𝓃𝓉𝒮𝓊ℊ𝒶𝓇?</h3>
+                <p class="text-gray-700 leading-relaxed">
+                    Перед нами яркий пример <strong>«Энергичного Коммуникатора»</strong>. Это личность, для которой чат — не просто средство связи, а цифровая сцена и гостиная. Никнейм «Жженый Сахар» идеально описывает её самопозиционирование: сложный вкус, сочетающий сладость общения с горчинкой прямолинейности и опыта.
+                </p>
+            </div>
+        </section>
+
+        <!-- Interactive Personality Matrix -->
+        <section id="personality" class="bg-white py-12 border-t border-gray-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4 brand-font">Матрица Личности</h2>
+                    <p class="text-gray-600">
+                        Исследуйте различные грани характера через вкладки ниже. Анализ основан на семантике сообщений и поведенческих паттернах.
+                    </p>
+                </div>
+
+                <!-- Tabs Navigation -->
+                <div class="flex border-b border-gray-200 mb-6 overflow-x-auto">
+                    <button id="tab-psychotype" class="tab-active py-4 px-6 focus:outline-none whitespace-nowrap" onclick="switchTab('psychotype')">
+                        🧠 Психотип
+                    </button>
+                    <button id="tab-style" class="tab-inactive py-4 px-6 focus:outline-none whitespace-nowrap" onclick="switchTab('style')">
+                        💬 Стиль общения
+                    </button>
+                    <button id="tab-role" class="tab-inactive py-4 px-6 focus:outline-none whitespace-nowrap" onclick="switchTab('role')">
+                        👑 Социальная роль
+                    </button>
+                </div>
+
+                <!-- Tab Content: Psychotype -->
+                <div id="content-psychotype" class="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-fade-in">
+                    <div class="flex flex-col justify-center">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Гипертимный Акцент</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="text-2xl mr-3">🔋</span>
+                                <div>
+                                    <span class="font-bold text-gray-900">Неиссякаемая энергия</span>
+                                    <p class="text-gray-600 text-sm">Высокий жизненный тонус. Потребность постоянно быть в действии и на связи.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-2xl mr-3">🎭</span>
+                                <div>
+                                    <span class="font-bold text-gray-900">Истероидный радикал</span>
+                                    <p class="text-gray-600 text-sm">Демонстративность. Использование особого шрифта и эмодзи 🔥 для привлечения внимания.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-2xl mr-3">🍬</span>
+                                <div>
+                                    <span class="font-bold text-gray-900">Метафора «Жженый Сахар»</span>
+                                    <p class="text-gray-600 text-sm">Позиционирование себя как «сладкой, но опасной». Девушка с характером и опытом.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-4 flex items-center justify-center">
+                        <div class="chart-container">
+                            <canvas id="personalityRadarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Style (Hidden by default) -->
+                <div id="content-style" class="hidden grid-cols-1 lg:grid-cols-2 gap-8 animate-fade-in">
+                     <div class="bg-gray-50 rounded-xl p-4 flex items-center justify-center order-2 lg:order-1">
+                        <div class="chart-container">
+                            <canvas id="activityBarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="flex flex-col justify-center order-1 lg:order-2">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Когнитивные Особенности</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-orange-50 rounded-lg border-l-4 border-orange-400">
+                                <div class="font-bold text-gray-900 mb-1">⚡ Высочайшая скорость реакции</div>
+                                <p class="text-sm text-gray-700">«Зачем пересадка? Сразу с того места использовать». Прагматичное мышление, не терпящее промедлений. Видит проблему — сразу дает решение.</p>
+                            </div>
+                            <div class="p-4 bg-orange-50 rounded-lg border-l-4 border-orange-400">
+                                <div class="font-bold text-gray-900 mb-1">🚗 Мультизадачность (FOMO)</div>
+                                <p class="text-sm text-gray-700">«За рулём еще». Страх выпасть из контекста заставляет писать даже в неподходящих ситуациях. Чат интегрирован в реальную жизнь без швов.</p>
+                            </div>
+                            <div class="p-4 bg-orange-50 rounded-lg border-l-4 border-orange-400">
+                                <div class="font-bold text-gray-900 mb-1">🎯 Прямолинейность</div>
+                                <p class="text-sm text-gray-700">Минимум «воды», максимум эмоций и конкретики. Может быть резкой, но всегда по делу.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Role (Hidden by default) -->
+                <div id="content-role" class="hidden grid-cols-1 gap-8 animate-fade-in">
+                    <div class="bg-amber-50 rounded-xl p-8 text-center">
+                        <h3 class="text-2xl font-bold text-amber-900 mb-2">Душа Компании</h3>
+                        <p class="text-amber-700 max-w-2xl mx-auto mb-6">
+                            Она не читатель, она — писатель и режиссер беседы. Её отсутствие в чате мгновенно заметно, как выключенный свет в комнате.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+                            <div class="bg-white p-4 rounded shadow-sm">
+                                <span class="block text-2xl mb-2">📢</span>
+                                <span class="font-bold block text-gray-800">Доминантность</span>
+                                <span class="text-sm text-gray-600">Задает тон и темы беседы объемом своего присутствия.</span>
+                            </div>
+                            <div class="bg-white p-4 rounded shadow-sm">
+                                <span class="block text-2xl mb-2">😂</span>
+                                <span class="font-bold block text-gray-800">Эмоциональный центр</span>
+                                <span class="text-sm text-gray-600">Генератор реакций. С ней смеются, с ней спорят.</span>
+                            </div>
+                            <div class="bg-white p-4 rounded shadow-sm">
+                                <span class="block text-2xl mb-2">🛡️</span>
+                                <span class="font-bold block text-gray-800">Уверенность</span>
+                                <span class="text-sm text-gray-600">Высокая самооценка. Не боится конфликтов и внимания.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shadow Side & Risks -->
+        <section id="risks" class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 brand-font">Теневая Сторона (Риски)</h2>
+            <p class="text-gray-600 mb-8">
+                Любая яркая черта имеет обратную сторону. Высокая активность и эмоциональность создают определенные поведенческие риски.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Risk 1 -->
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition bg-gradient-to-br from-white to-gray-50">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-2">📱</span>
+                        <h4 class="font-bold text-gray-900">Интернет-зависимость</h4>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 90%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Стертая граница между реальностью и онлайном. Телефон воспринимается как продолжение тела. Риск выгорания от переизбытка информации.
+                    </p>
+                </div>
+
+                <!-- Risk 2 -->
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition bg-gradient-to-br from-white to-gray-50">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-2">💥</span>
+                        <h4 class="font-bold text-gray-900">Импульсивность</h4>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                        <div class="bg-orange-500 h-2.5 rounded-full" style="width: 75%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Склонность сначала делать/писать, потом думать. Быстрые ответы часто эмоционально окрашены, что может провоцировать конфликты.
+                    </p>
+                </div>
+
+                <!-- Risk 3 -->
+                <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition bg-gradient-to-br from-white to-gray-50">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-2">💉</span>
+                        <h4 class="font-bold text-gray-900">Дофаминовая петля</h4>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                        <div class="bg-yellow-500 h-2.5 rounded-full" style="width: 85%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Постоянная потребность в новых стимулах (уведомлениях). Зависимость от внешней оценки и реакций аудитории.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Interact -->
+        <section class="bg-gray-900 text-white py-12 mt-8">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold mb-6 brand-font text-amber-500">Как общаться с «Жженым Сахаром»?</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-left">
+                    <div class="bg-gray-800 p-6 rounded-lg">
+                        <h4 class="text-green-400 font-bold mb-2 uppercase tracking-wide">✅ Рекомендуется</h4>
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li>• Быть кратким и четким.</li>
+                            <li>• Использовать юмор и сарказм.</li>
+                            <li>• Отвечать быстро.</li>
+                            <li>• Ценить её энергию и активность.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg">
+                        <h4 class="text-red-400 font-bold mb-2 uppercase tracking-wide">❌ Не рекомендуется</h4>
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li>• «Лить воду» и долго вступать.</li>
+                            <li>• Быть медлительным или занудным.</li>
+                            <li>• Пытаться игнорировать её в общем чате.</li>
+                            <li>• Принимать её резкость близко к сердцу.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-6 text-center text-sm text-gray-500">
+        <p>Generated Analysis based on User Metadata & Statistics.</p>
+    </footer>
+
+    <script>
+        // --- Navigation Logic ---
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // --- Tab Logic ---
+        function switchTab(tabId) {
+            // Hide all content
+            ['psychotype', 'style', 'role'].forEach(id => {
+                document.getElementById(`content-${id}`).classList.add('hidden');
+                document.getElementById(`content-${id}`).classList.remove('grid'); // Remove grid class when hidden
+                
+                // Reset button styles
+                const btn = document.getElementById(`tab-${id}`);
+                btn.classList.remove('tab-active');
+                btn.classList.add('tab-inactive');
+            });
+
+            // Show selected content
+            const selectedContent = document.getElementById(`content-${tabId}`);
+            selectedContent.classList.remove('hidden');
+            selectedContent.classList.add('grid'); // Add grid back for layout
+
+            // Highlight button
+            const selectedBtn = document.getElementById(`tab-${tabId}`);
+            selectedBtn.classList.remove('tab-inactive');
+            selectedBtn.classList.add('tab-active');
+        }
+
+        // --- Chart Data & Initialization ---
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // 1. Personality Radar Chart
+            // Goal: Visualize the balance of traits described in the report.
+            const radarCtx = document.getElementById('personalityRadarChart').getContext('2d');
+            new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Экстраверсия', 'Доминантность', 'Скорость мышления', 'Эмоциональность', 'Прагматизм'],
+                    datasets: [{
+                        label: 'ℬ𝓊𝓇𝓃𝓉𝒮𝓊ℊ𝒶𝓇',
+                        data: [9, 8, 9.5, 8.5, 7],
+                        fill: true,
+                        backgroundColor: 'rgba(217, 119, 6, 0.2)', // Amber-600 with opacity
+                        borderColor: '#D97706',
+                        pointBackgroundColor: '#B45309',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#D97706'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    elements: {
+                        line: { borderWidth: 3 }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: { color: '#E5E7EB' },
+                            grid: { color: '#E5E7EB' },
+                            pointLabels: {
+                                font: { size: 12, family: "'Noto Sans', sans-serif", weight: '600' },
+                                color: '#374151'
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 10,
+                            ticks: { backdropColor: 'transparent', display: false } // Hide numbers on axis
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.raw + '/10';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 2. Activity Comparison Bar Chart
+            // Goal: Show how massive 69k messages is compared to a "normal" active user.
+            const barCtx = document.getElementById('activityBarChart').getContext('2d');
+            new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Обычный пользователь', 'ℬ𝓊𝓇𝓃𝓉𝒮𝓊ℊ𝒶𝓇'],
+                    datasets: [{
+                        label: 'Сообщений в день (Среднее)',
+                        data: [40, 250],
+                        backgroundColor: ['#E5E7EB', '#D97706'], // Grey vs Amber
+                        borderRadius: 6,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        title: {
+                            display: true,
+                            text: 'Сравнение дневной активности',
+                            font: { size: 16, family: "'Playfair Display', serif" },
+                            color: '#1F2937'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { display: false }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
